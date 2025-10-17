@@ -2,10 +2,15 @@ The intent of this linux wiki is to store all knowled about linux.
 
 # Content
 
-1. [Commands for network](commands-for-network)
-2. [iptables](command-iptables)
-3. [compare directories](compare-directories)
-4. [library: matplotlib 2.2.5](recompile-matplotlib-2.2.5)
+1. [General commands](general-commands)
+2. [Network commands](network-commands)
+3. [Commands for network](commands-for-network)
+4. [iptables](command-iptables)
+5. [compare directories](compare-directories)
+6. [library: matplotlib 2.2.5](recompile-matplotlib-2.2.5)
+7. [Slackware commands](slackware-commands)
+8. [virt manager](virt-manager)
+
 
 
 

@@ -4,7 +4,7 @@ The intent of this linux wiki is to store all knowled about linux.
 
 1. [General commands](general-commands)
 2. [Network commands](network-commands)
-3. [Commands for network](commands-for-network)
+3. [Daemons commands](daemons-commands)
 4. [iptables](command-iptables)
 5. [compare directories](compare-directories)
 6. [library: matplotlib 2.2.5](recompile-matplotlib-2.2.5)

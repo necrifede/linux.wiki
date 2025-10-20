@@ -11,6 +11,7 @@ The intent of this linux wiki is to store all knowled about linux.
 7. [Slackware commands](slackware-commands)
 8. [virt manager](virt-manager)
 9. [valgrind](valgrind-command)
+10. [audit](audit-commands)
 
 
 

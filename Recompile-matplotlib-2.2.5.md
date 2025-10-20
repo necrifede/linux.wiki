@@ -5,17 +5,76 @@ the error is:
 No module named _backend_gdk
 ```
 
-`matplotlib` library is using backend GDK (GIMP Drawing Kit) which is part of `GTK+ 2` and `PyGTK`
+`matplotlib` library is using backend GDK (GIMP Drawing Kit) which is part of `GTK+ 2` and `PyGTK` - PyGTK (GTK+ 2) is old and is not maintained anymore.
 
+## Dependencies of GTK+2
 
+* pygtk - Binding of python to GTK+ 2
+* pygobject - necessary dependency
+* pycairo - Common dependency
+
+## Check if installed on slackware
+
+on command line
+
+```shell
+> ls /var/log/packages/ | grep -i gtk
+```
+
+on python program
+```shell
+python2 -c "import gtk; print gtk.gtk_version"
+```
+
+## Use of GTKAgg as UI backend
+
+### In python
+
+```python
+import matplotlib
+matplotlib.use('GTKAgg')
+import matplotlib.pyplot as plt
+```
+
+### Locate backend filename path
+
+```python
+python2 -c "import matplotlib; print matplotlib.matplotlib_fname()"
+```
+
+then edit that file to contain
+```shell
+backend: GTKAgg
+```
+
+### As environment variable
+
+```shell
+export MPLBACKEND=GTKAgg
+python2 calibration.py
+```
+
+## Verify `matplotlib` has backend compiled correctly
+
+```shell
+# Watch all available backends of matplotlib
+python2 -c "import matplotlib.backends; import os; print os.listdir(os.path.dirname(matplotlib.backends.__file__))"
+
+# Look for backend GDK
+python2 -c "import matplotlib.backends.backend_gdk; print 'GDK backend OK'"
+``` 
 
 to recompile the library:
 
 ## Verification commands for PyGTK
 
-## 
+```shell
+python2 -c "import gtk; print gtk.gtk_version"
+python2 -c "import gtk.glade; print 'Glade OK'"
+```
 
 ## Patching before install
+
 Here there are some options to install
 
 ### Option 1: Download, patch and install

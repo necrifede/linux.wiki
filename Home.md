@@ -10,7 +10,7 @@ The intent of this linux wiki is to store all knowled about linux.
 6. [library: matplotlib 2.2.5](recompile-matplotlib-2.2.5)
 7. [Slackware commands](slackware-commands)
 8. [virt manager](virt-manager)
-
+9. [valgrind](valgrind-command)
 
 
 

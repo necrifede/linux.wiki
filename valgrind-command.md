@@ -11,5 +11,5 @@ output e.g.: massif.out.12345
 
 # References
 
-[https://stackoverflow.com/a/131346/1046226](https://stackoverflow.com/a/131346/1046226)
-visit: [text](https://valgrind.org)
+* [https://stackoverflow.com/a/131346/1046226](https://stackoverflow.com/a/131346/1046226)
+* visit: [text](https://valgrind.org)

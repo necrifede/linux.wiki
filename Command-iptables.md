@@ -101,6 +101,22 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
+#### Explanation
+Cuando el computador B (192.168.122.103) quiere acceder a internet:
+1. B envía un paquete a google.com, pero con IP origen 192.168.122.103
+2. El computador A intercepta ese paquete y cambia la IP origen de 192.168.122.103 a 192.168.10.15 (su IP pública)
+3. Google recibe el paquete desde 192.168.10.15 y responde a esa IP
+4. A recibe la respuesta y cambia la IP destino de vuelta a 192.168.122.103
+5. B recibe la respuesta
+
+Es como un traductor de direcciones. A "enmascara" (MASQUERADE) la IP privada de B con su propia IP pública.
+
+¿Por qué es necesario?
+
+Porque internet no sabe cómo llegar a 192.168.122.103 (es una IP privada), pero sí sabe llegar a 192.168.10.15.
+
+La regla `iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE` dice: "todos los paquetes que salgan por eth0, cámbiales la IP origen a la IP de eth0".
+
 ### 
 
 Based on forum of [here](https://serverfault.com/questions/453254/routing-between-two-networks-on-linux)

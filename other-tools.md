@@ -9,15 +9,50 @@ all next items were taken from youtube video:  https://www.youtube.com/watch?v=J
 * [17:43](https://www.youtube.com/watch?v=JE1ebtthSQE&t=1063s)  Speedtest - test download internet bandwidth on console.
 
 <details open>
-<summary>Command: neofetch</summary>
+<summary>Command:  <code>neofetch</code></summary>
 Displays information about the current system 
 </details>
 
 <details open>
-<summary>Command: stress</summary>
+<summary>Command:  <code>stress</code></summary>
 Add high load task to linux machine.
 
 ```shell
 stress -c 16 -timeout 30
 ```
+</details>
+
+<details open>
+<summary>Command: <code>tr</code></summary>
+Translate or delete characters
+
+```shell
+$> echo "Hello World" | tr [a-z] [A-Z]
+HELLO WORLD
+$> echo "Hello World" | tr [:lower:] [:upper:]  # also :alpha: can be used
+HELLO WORLD
+```
+
+```shell
+$> tr  [a-z] [A-Z] < message.txt
+HOLA MUNDO
+```
+
+```shell
+$> echo "Hello World" | tr -d [a-z]
+H W
+```
+
+Remove repetitive letters
+```shell
+$> echo "repitte" | tr -s "t"
+repite
+```
+
+```shell
+$> echo "wow! replacement!" | tr "!" "."
+wow. replacement.
+```
+
+
 </details>

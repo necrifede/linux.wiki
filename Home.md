@@ -13,6 +13,6 @@ The intent of this linux wiki is to store all knowled about linux.
 9. [valgrind](valgrind-command)
 10. [audit](audit-commands)
 11. [git](git-commands)
-
+12. [Other tools for linux](other-tools)
 
 

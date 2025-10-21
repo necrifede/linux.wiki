@@ -18,3 +18,90 @@ iptables -A INPUT -s 192.168.1.0/24
 iptables -D INPUT 3									- D=delete 
 iptables -A {chain} [-i/-o] {interface} [-s/-d] {addr} -p [udp|tcp] [--sport/--dport] {number} -j {target} 	- -i=in -o=output -s=source -d=destination -p=protocol
 ```
+
+## Configure linux hosts as router
+
+### Diagram:
+```mermaid
+
+flowchart LR;
+    subgraph A [Wan];
+
+       Z@{ shape: stadium, label: "Internet" }
+    end 
+
+    subgraph PC [Linux PC];
+        direction LR;
+        E1(eth0
+           192.168.10.15);
+        E0(virbr0
+           192.168.122.1);
+        lo1(lo)
+        E1 --- E0
+        E1 --- lo1
+        lo1 --- E0
+    end
+
+    subgraph PC1 [PC 1];
+        direction LR;
+        E3(eth0
+           192.168.122. 103);
+        lo2(lo)
+        E3 --- lo2
+    end
+
+    A <--> E1
+    E0 <--> E3 
+   
+
+```
+
+Computer 'PC 1' has 
+```shell
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+```
+
+Computer 'Linux PC' has 
+```shell
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -p icmp -j ACCEPT
+-A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -i eth1 -j ACCEPT
+-A FORWARD -m state --state RELATED,ESTABLISHED -j ACCEPT
+```
+
+On 'Linux PC' accept new connections from 'PC 1'
+```shell
+iptables -A INPUT -i virbr0 -j ACCEPT
+# iptables -A INPUT -i virbr0 -p tcp --dport 8000 -j ACCEPT -- more restrictive by port
+```
+
+### Sharing internet conection
+
+On 'Linux PC'
+```shell
+echo 1 > /proc/sys/net/ipv4/ip_forward
+# FORWARD -i virbr0 -j ACCEPT - not necessary this it is already accepting it.
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+```
+
+On 'PC 1' add default gateway
+```shell
+route add default gw 192.168.122.1
+```
+
+and condigure DNS, set values on `/etc/resolv.conf` file
+```shell
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+```
+
+### 
+
+Based on forum of [here](https://serverfault.com/questions/453254/routing-between-two-networks-on-linux)
+
